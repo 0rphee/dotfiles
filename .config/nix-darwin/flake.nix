@@ -10,7 +10,7 @@
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    helix-master.url = "github:helix-editor/helix/master";
+    helix-master.url = "github:0rphee/helix/master";
     helix-master.inputs.nixpkgs.follows = "nixpkgs";
 
     nyoom.url = "github:ryanccn/nyoom";

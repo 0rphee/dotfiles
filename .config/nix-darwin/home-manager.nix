@@ -41,6 +41,8 @@ rec {
     atuin = {
       enable = true;
       enableZshIntegration = false;
+      # e2e_ai_sessions tests fail in the nix sandbox (atuin 18.24.4)
+      package = pkgs.atuin.overrideAttrs { doCheck = false; };
     };
     zoxide = {
       enable = true;

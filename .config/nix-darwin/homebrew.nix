@@ -42,7 +42,7 @@
       "openinterminal-lite"
       "openineditor-lite"
       # "launchcontrol"
-      "chromium"
+      # "chromium"
       "obsidian"
       "whichspace"
       # "altserver"
