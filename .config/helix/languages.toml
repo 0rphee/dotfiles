@@ -30,6 +30,17 @@ args = [ "serve" ]
 # [language-server.nil.config.nil.formatting]
 # command = ["nixfmt"]
 
+[language-server.ltex-ls-plus]
+command = "ltex-ls-plus"
+#config.ltext.language = "es"
+
+[language-server.ltex-ls-plus.config.ltex]
+language = "es"   # "en-US" para inglés, "auto" para detectar el idioma
+
+[language-server.ltex-ls-plus.config.ltex.dictionary]
+"es" = ["regulae", "deductio", "inductio", "Tschirnhaus", "Crapulli", "Dika", "habitus", "intuitus", "incompletitud", "Clerselier", "enumeratio"]
+"en-US" = []
+
 [[language]]
 name = "nix"
 formatter = { command = 'nixfmt' }
@@ -37,8 +48,9 @@ auto-format = false
 
 [[language]]
 name = "typst"
-formatter = { command = 'typstyle' }
-auto-format = false
+language-servers = ["tinymist", "ltex-ls-plus"]
+formatter = { command = 'typstyle', args = ["--line-width", "80", "--wrap-text=fill"] }
+auto-format = true
 
 [[language]]
 name = "haskell"
