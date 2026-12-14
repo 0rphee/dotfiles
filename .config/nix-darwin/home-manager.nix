@@ -25,7 +25,11 @@ rec {
     # see service note in configuration.nix
     pkgs.yabai
     pkgs.skhd
-    inputs.nyoom.packages.${pkgs.stdenv.hostPlatform.system}.nyoom
+    # ponytail: upstream misses pkg-config/zstd; drop override once nyoom fixes it
+    (inputs.nyoom.packages.${pkgs.stdenv.hostPlatform.system}.nyoom.overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.pkg-config ];
+      buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.zstd ];
+    }))
 
     pkgs.hledger
     pkgs.hledger-ui
