@@ -121,3 +121,6 @@ Virtual Machines.localized
 /.hledger.journal
 /.local/share/Phobia/Carrion
 /.config/naps2
+/.bun
+/.local/share/helix/workspace_trust
+/.local/share/zoxide
